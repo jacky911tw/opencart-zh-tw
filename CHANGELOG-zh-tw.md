@@ -2,7 +2,7 @@
 
 本檔案記錄 `opencart-zh-tw` 台灣正體中文版的變更內容；底層 OpenCart 核心更新請參考官方 [CHANGELOG.md](CHANGELOG.md)。
 
-## [3.0.5.1-zh-tw.1] - Unreleased
+## [3.0.5.1-zh-tw.1] - 2026-12-26
 
 ### Added
 - 基於 OpenCart 官方 Release `3.0.5.1` 建立台灣正體中文維護分支 `3.0.x.x-zh-tw`。

@@ -108,8 +108,8 @@ git merge 3.0.5.2
 php scripts/check-lang.php
 
 # 4. 確認無誤後打上 Release Tag，GitHub Actions 將自動建置並發布 Release
-git tag 3.0.5.2-zh-tw.1
-git push origin 3.0.x.x-zh-tw --tags
+git tag -a 3.0.5.2-zh-tw.1 -m "Release OpenCart 3.0.5.2-zh-tw.1"
+git push origin 3.0.x.x-zh-tw 3.0.5.2-zh-tw.1
 ```
 
 翻譯用語規範請參考 [GLOSSARY.md](GLOSSARY.md)，版本變更紀錄請見 [CHANGELOG-zh-tw.md](CHANGELOG-zh-tw.md)。
