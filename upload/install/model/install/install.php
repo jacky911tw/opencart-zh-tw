@@ -32,6 +32,36 @@ class ModelInstallInstall extends Model {
 
 			$db->query("SET CHARACTER SET utf8");
 
+			// [zh-tw] Apply Taiwan Traditional Chinese post-install localization SQL
+			$zh_tw_file = DIR_APPLICATION . 'opencart_zh_tw.sql';
+
+			if (file_exists($zh_tw_file)) {
+				$zh_tw_lines = file($zh_tw_file);
+
+				if ($zh_tw_lines) {
+					$sql = '';
+
+					foreach ($zh_tw_lines as $line) {
+						if ($line && (substr($line, 0, 2) != '--') && (substr($line, 0, 1) != '#')) {
+							$sql .= $line;
+
+							if (preg_match('/;\s*$/', $line)) {
+								$sql = str_replace("DROP TABLE IF EXISTS `oc_", "DROP TABLE IF EXISTS `" . $data['db_prefix'], $sql);
+								$sql = str_replace("CREATE TABLE `oc_", "CREATE TABLE `" . $data['db_prefix'], $sql);
+								$sql = str_replace("INSERT INTO `oc_", "INSERT INTO `" . $data['db_prefix'], $sql);
+								$sql = str_replace("UPDATE `oc_", "UPDATE `" . $data['db_prefix'], $sql);
+								$sql = str_replace("DELETE FROM `oc_", "DELETE FROM `" . $data['db_prefix'], $sql);
+								$sql = str_replace("TRUNCATE TABLE `oc_", "TRUNCATE TABLE `" . $data['db_prefix'], $sql);
+
+								$db->query($sql);
+
+								$sql = '';
+							}
+						}
+					}
+				}
+			}
+
 			$db->query("DELETE FROM `" . $data['db_prefix'] . "user` WHERE user_id = '1'");
 
 			$db->query("INSERT INTO `" . $data['db_prefix'] . "user` SET user_id = '1', user_group_id = '1', username = '" . $db->escape($data['username']) . "', salt = '" . $db->escape($salt = token(9)) . "', password = '" . $db->escape(sha1($salt . sha1($salt . sha1($data['password'])))) . "', firstname = 'John', lastname = 'Doe', email = '" . $db->escape($data['email']) . "', status = '1', date_added = NOW()");

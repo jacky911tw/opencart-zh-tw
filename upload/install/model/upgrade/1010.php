@@ -290,7 +290,8 @@ class ModelUpgrade1010 extends Model {
 		$this->db->query("UPDATE `".DB_PREFIX."setting` SET `code`='total_voucher' WHERE `code`='voucher';");
 		$query = $this->db->query("SELECT * FROM `".DB_PREFIX."setting` WHERE `key`='config_timezone';");
 		if (empty($query->row)) {
-			$this->db->query("INSERT INTO `".DB_PREFIX."setting` (`store_id`, `code`, `key`, `value`, `serialized`) VALUES (0, 'config', 'config_timezone', 'UTC', 0);");
+			// [zh-tw] Default timezone to Asia/Taipei when upgrading from older versions without config_timezone
+			$this->db->query("INSERT INTO `".DB_PREFIX."setting` (`store_id`, `code`, `key`, `value`, `serialized`) VALUES (0, 'config', 'config_timezone', 'Asia/Taipei', 0);");
 		}
 		$this->db->query("UPDATE `".DB_PREFIX."setting` SET `value`= CONCAT('INV-', YEAR(CURDATE()), '-00') WHERE `code`='config_invoice_prefix' AND `value`='INV-2013-00';");
 		$query = $this->db->query("SELECT * FROM `".DB_PREFIX."setting` WHERE `key`='config_file_ext_allowed';");

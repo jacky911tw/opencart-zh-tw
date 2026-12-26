@@ -4,8 +4,9 @@ $_['site_base']         = HTTP_SERVER;
 $_['site_ssl']          = HTTP_SERVER;
 
 // Language
-$_['language_default']  = 'en-gb';
-$_['language_autoload'] = array('en-gb');
+// [zh-tw] Default installer language set to Traditional Chinese (Taiwan)
+$_['language_default']  = 'zh-TW';
+$_['language_autoload'] = array('zh-TW');
 
 // Session
 $_['session_engine']     = 'file';
