@@ -1,0 +1,69 @@
+<?php
+// Heading
+$_['heading_title']          = '安裝前檢查';
+
+// Text
+$_['text_step_2']            = '檢查您的伺服器環境是否已正確設定';
+$_['text_install_php']       = '1. 請確認您的 PHP 設定符合下列需求。';
+$_['text_install_extension'] = '2. 請確認下列 PHP 擴充套件均已安裝啟用。';
+$_['text_install_db']        = '3. 請確認至少有一種可用的資料庫驅動程式。';
+$_['text_install_file']      = '4. 請確認下列檔案已設定正確的讀寫權限。';
+$_['text_install_directory'] = '5. 請確認下列目錄已設定正確的讀寫權限。';
+$_['text_setting']           = 'PHP 設定';
+$_['text_current']           = '目前設定';
+$_['text_required']          = '需求設定';
+$_['text_extension']         = '擴充套件設定';
+$_['text_db']                = '資料庫';
+$_['text_db_driver']         = '資料庫驅動程式';
+$_['text_file']              = '檔案';
+$_['text_directory']         = '目錄';
+$_['text_status']            = '狀態';
+$_['text_version']           = 'PHP 版本';
+$_['text_global']            = 'Register Globals';
+$_['text_magic']             = 'Magic Quotes GPC';
+$_['text_file_upload']       = 'File Uploads（檔案上傳）';
+$_['text_session']           = 'Session Auto Start';
+$_['text_gd']                = 'GD';
+$_['text_curl']              = 'cURL';
+$_['text_openssl']           = 'OpenSSL';
+$_['text_zlib']              = 'ZLIB';
+$_['text_zip']               = 'ZIP';
+$_['text_mbstring']          = 'mbstring';
+$_['text_dom']               = 'DOM/XML';
+$_['text_hash']              = 'Hash';
+$_['text_xmlwriter']         = 'XMLWriter';
+$_['text_json']              = 'JSON';
+$_['text_on']                = '開啟';
+$_['text_off']               = '關閉';
+$_['text_writable']          = '可寫入';
+$_['text_unwritable']        = '無法寫入';
+
+// Error
+$_['error_missing']          = '遺失';
+$_['error_unwritable']       = '無法寫入';
+$_['error_version']          = '警告：您必須使用 PHP 8.1 或以上版本才能執行 OpenCart！';
+$_['error_file_upload']      = '警告：必須啟用 file_uploads！';
+$_['error_session']          = '警告：啟用 session.auto_start 時無法執行 OpenCart！';
+$_['error_db']               = '警告：必須在 php.ini 中載入資料庫擴充套件才能執行 OpenCart！';
+$_['error_gd']               = '警告：必須載入 GD 擴充套件才能執行 OpenCart！';
+$_['error_curl']             = '警告：必須載入 cURL 擴充套件才能執行 OpenCart！';
+$_['error_openssl']          = '警告：必須載入 OpenSSL 擴充套件才能執行 OpenCart！';
+$_['error_zlib']             = '警告：必須載入 ZLIB 擴充套件才能執行 OpenCart！';
+$_['error_zip']              = '警告：必須載入 ZIP 擴充套件才能執行 OpenCart！';
+$_['error_mbstring']         = '警告：必須載入 mbstring 擴充套件才能執行 OpenCart！';
+$_['error_dom']              = '警告：必須載入 DOM/XML 擴充套件才能執行 OpenCart！';
+$_['error_hash']             = '警告：必須載入 Hash 擴充套件才能執行 OpenCart！';
+$_['error_xmlwriter']        = '警告：必須載入 XMLWriter 擴充套件才能執行 OpenCart！';
+$_['error_json']             = '警告：必須載入 JSON 擴充套件才能執行 OpenCart！';
+$_['error_catalog_exist']    = '警告：找不到 config.php，請先將 config-dist.php 更名為 config.php！';
+$_['error_catalog_writable'] = '警告：config.php 必須具備寫入權限才能安裝 OpenCart！';
+$_['error_admin_exist']      = '警告：找不到 admin/config.php，請先將 admin/config-dist.php 更名為 admin/config.php！';
+$_['error_admin_writable']   = '警告：admin/config.php 必須具備寫入權限才能安裝 OpenCart！';
+$_['error_image']            = '警告：image 目錄必須具備寫入權限才能執行 OpenCart！';
+$_['error_image_cache']      = '警告：image/cache 目錄必須具備寫入權限才能執行 OpenCart！';
+$_['error_image_catalog']    = '警告：image/catalog 目錄必須具備寫入權限才能執行 OpenCart！';
+$_['error_cache']            = '警告：cache 目錄必須具備寫入權限才能執行 OpenCart！';
+$_['error_log']              = '警告：logs 目錄必須具備寫入權限才能執行 OpenCart！';
+$_['error_download']         = '警告：download 目錄必須具備寫入權限才能執行 OpenCart！';
+$_['error_upload']           = '警告：upload 目錄必須具備寫入權限才能執行 OpenCart！';
+$_['error_modification']     = '警告：modification 目錄必須具備寫入權限才能執行 OpenCart！';
