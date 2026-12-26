@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Determine release version
         id: meta
@@ -80,14 +80,14 @@ jobs:
           cat dist/SHA256SUMS.txt
 
       - name: Upload build artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: opencart-zh-tw-${{ steps.meta.outputs.version }}
           path: dist/*
 
       - name: Publish GitHub Release
         if: steps.meta.outputs.is_tag == 'true'
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           name: OpenCart ${{ steps.meta.outputs.version }} (台灣正體中文版)
           generate_release_notes: true
