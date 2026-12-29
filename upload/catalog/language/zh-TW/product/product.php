@@ -16,7 +16,7 @@ $_['text_reviews']             = '%s 筆商品評論';
 $_['text_write']               = '如果您對本商品有任何問題，請在此留下您的意見和建議！';
 $_['text_login']               = '請 <a href="%s">登入</a> 或 <a href="%s">註冊</a> 後檢視商品評論！';
 $_['text_no_reviews']          = '此商品暫無商品評論。';
-$_['text_note']                = '<span class="text-danger">注意:</span> 評論內容不支援HTML代碼！';
+$_['text_note']                = '<span class="text-danger">注意:</span> 評論內容不支援 HTML 程式碼！';
 $_['text_success']             = '感謝您的意見，已向管理員送出審核請求。';
 $_['text_related']             = '相關商品';
 $_['text_tags']                = '標籤:';
