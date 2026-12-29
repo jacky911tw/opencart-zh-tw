@@ -1,17 +1,17 @@
 # 更新日誌（opencart-zh-tw）
 
-本檔案記錄 `opencart-zh-tw` 台灣正體中文版的變更內容；底層 OpenCart 核心更新請參考官方 [CHANGELOG.md](CHANGELOG.md)。
+本檔案記錄 `opencart-zh-tw` 臺灣正體中文版的變更內容；底層 OpenCart 核心更新請參考官方 [CHANGELOG.md](CHANGELOG.md)。
 
 ## [3.0.5.1-zh-tw.1] - 2026-12-26
 
 ### Added
-- 基於 OpenCart 官方 Release `3.0.5.1` 建立台灣正體中文維護分支 `3.0.x.x-zh-tw`。
-- 匯入完整 `admin`（221 檔）、`catalog`（156 檔）、`install`（10 檔）台灣正體中文（`zh-TW`）語系檔與國旗圖示。
-- 新增獨立的台灣在地化初始 SQL（`upload/install/opencart_zh_tw.sql`），涵蓋預設 `zh-TW` 語系、新台幣 `TWD`、時區 `Asia/Taipei`、台灣現行 22 縣市、台灣本島／離島／全區 Geo Zones、5% 營業稅與系統狀態中文化，不修改官方 `upload/install/opencart.sql`。
+- 基於 OpenCart 官方 Release `3.0.5.1` 建立臺灣正體中文維護分支 `3.0.x.x-zh-tw`。
+- 匯入完整 `admin`（221 檔）、`catalog`（156 檔）、`install`（10 檔）臺灣正體中文（`zh-TW`）語系檔與國旗圖示。
+- 新增獨立的臺灣在地化初始 SQL（`upload/install/opencart_zh_tw.sql`），涵蓋預設 `zh-TW` 語系、新台幣 `TWD`、時區 `Asia/Taipei`、臺灣現行 22 縣市、臺灣本島／離島／全區 Geo Zones、5% 營業稅與系統狀態中文化，不修改官方 `upload/install/opencart.sql`。
 - 新增 `scripts/check-lang.php` 語系完整性、PHP 8 佔位符、語法與 UTF-8 BOM 檢查腳本。
 - 新增 `scripts/verify-install.php` MySQL 8.0 安裝 SQL 驗證腳本。
 - 新增 GitHub Actions：`zh-tw-ci.yml`（PHP 8.1 / 8.4 語系檢查與 MySQL 8.0 安裝煙霧測試）與 `zh-tw-release.yml`（推送 Tag 自動打包完整安裝包與純語系 OCMOD 包）。
-- 新增台灣正體中文版 `README.md` 與 `GLOSSARY.md`。
+- 新增臺灣正體中文版 `README.md` 與 `GLOSSARY.md`。
 
 ### Changed
 - 最小化掛載 5 個官方安裝／升級檔案（均標記 `// [zh-tw]`）：

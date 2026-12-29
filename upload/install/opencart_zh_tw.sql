@@ -3,10 +3,10 @@
 -- All table names use the `oc_` prefix, which the installer replaces with the chosen DB prefix.
 
 -- 1. Country: Taiwan (country_id = 206) name and address format
-UPDATE `oc_country` SET `name` = '台灣', `address_format` = '{lastname}{firstname}, {postcode} {zone}{city}{address_1} {address_2}' WHERE `country_id` = 206;
+UPDATE `oc_country` SET `name` = '臺灣', `address_format` = '{lastname}{firstname}, {postcode} {zone}{city}{address_1} {address_2}' WHERE `country_id` = 206;
 
 -- 2. Language: Set default language (language_id = 1) to Traditional Chinese (Taiwan)
-UPDATE `oc_language` SET `name` = '台灣正體中文', `code` = 'zh-TW', `locale` = 'zh-TW,zh_TW.UTF-8,zh-tw,taiwan,chinese', `image` = 'zh-TW.png', `directory` = 'zh-TW' WHERE `language_id` = 1;
+UPDATE `oc_language` SET `name` = '臺灣正體中文', `code` = 'zh-TW', `locale` = 'zh-TW,zh_TW.UTF-8,zh-tw,taiwan,chinese', `image` = 'zh-TW.png', `directory` = 'zh-TW' WHERE `language_id` = 1;
 
 -- 3. Currency: Set default currency to New Taiwan Dollar (TWD)
 TRUNCATE TABLE `oc_currency`;
@@ -54,9 +54,9 @@ INSERT INTO `oc_zone` (`zone_id`, `country_id`, `name`, `code`, `status`) VALUES
 -- 6. Geo Zones (Taiwan Offshore Islands / Main Island / All Taiwan)
 TRUNCATE TABLE `oc_geo_zone`;
 INSERT INTO `oc_geo_zone` (`geo_zone_id`, `name`, `description`, `date_modified`, `date_added`) VALUES
-(3, '台灣離島', '澎湖、金門、馬祖地區', NOW(), NOW()),
-(4, '台灣本島', '台灣本島', NOW(), NOW()),
-(5, '台灣地區', '台灣本島+離島', NOW(), NOW());
+(3, '臺灣離島', '澎湖、金門、馬祖地區', NOW(), NOW()),
+(4, '臺灣本島', '臺灣本島', NOW(), NOW()),
+(5, '臺灣地區', '臺灣本島+離島', NOW(), NOW());
 
 TRUNCATE TABLE `oc_zone_to_geo_zone`;
 INSERT INTO `oc_zone_to_geo_zone` (`zone_to_geo_zone_id`, `country_id`, `zone_id`, `geo_zone_id`, `date_added`, `date_modified`) VALUES
