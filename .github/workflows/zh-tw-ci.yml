@@ -42,6 +42,8 @@ jobs:
           php -l upload/install/controller/startup/language.php
           php -l upload/install/model/upgrade/1010.php
           php -l upload/system/config/install.php
+          php -l upload/catalog/model/localisation/zone.php
+          php -l upload/admin/model/localisation/zone.php
 
   install-smoke-test:
     name: Install SQL Smoke Test (MySQL 8.0 + PHP 8.4)

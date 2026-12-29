@@ -116,5 +116,18 @@ failIf(($settings['config_language'] ?? '') !== 'zh-TW', 'config_language should
 failIf(($settings['config_admin_language'] ?? '') !== 'zh-TW', 'config_admin_language should be zh-TW');
 failIf(($settings['config_currency'] ?? '') !== 'TWD', 'config_currency should be TWD');
 
+// Verify Taiwan north-to-south geographic ordering query matches expected sequence
+$twOrder = "'KL','TP','NTP','TY','HC','HCC','MLC','TC','JHC','NTC','ULC','JY','JYC','TN','KH','PTC','YLC','HLC','TTC','PHC','KMC','LCHC'";
+$sortedZones = $db->query("SELECT name FROM `{$prefix}zone` WHERE country_id = 206 AND status = 1 ORDER BY FIELD(code, {$twOrder}) = 0, FIELD(code, {$twOrder}), zone_id")->rows;
+$sortedNames = array_column($sortedZones, 'name');
+$expectedNames = [
+    '基隆市', '臺北市', '新北市', '桃園市', '新竹市', '新竹縣',
+    '苗栗縣', '臺中市', '彰化縣', '南投縣', '雲林縣',
+    '嘉義市', '嘉義縣', '臺南市', '高雄市', '屏東縣',
+    '宜蘭縣', '花蓮縣', '臺東縣',
+    '澎湖縣', '金門縣', '連江縣',
+];
+failIf($sortedNames !== $expectedNames, 'Taiwan zone geographic sort order mismatch: ' . implode(', ', $sortedNames));
+
 echo "Install SQL verification PASSED!\n";
 exit(0);

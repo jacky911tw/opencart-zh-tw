@@ -50,7 +50,7 @@
 | `.github/workflows/zh-tw-ci.yml` | 語系檢查與安裝煙霧測試 CI |
 | `.github/workflows/zh-tw-release.yml` | 推送 Tag 自動打包完整安裝包與 OCMOD 語系包 |
 
-### 修改官方檔案（僅 5 處，均標記 `// [zh-tw]`）
+### 修改官方檔案（僅 7 處，均標記 `// [zh-tw]`）
 | 檔案 | 修改說明 |
 | :--- | :--- |
 | `upload/install/model/install/install.php` | 全新安裝執行完官方 `opencart.sql` 後，自動接續執行 `opencart_zh_tw.sql`（支援自訂表前綴） |
@@ -58,6 +58,8 @@
 | `upload/install/controller/startup/language.php` | 正規化瀏覽器 `HTTP_ACCEPT_LANGUAGE`（去除 `;q=...` 權重並忽略大小寫），讓中文瀏覽器穩定進入繁中安裝畫面 |
 | `upload/system/config/install.php` | 將安裝精靈預設語系設為 `zh-TW` |
 | `upload/install/model/upgrade/1010.php` | 舊站升級時若原本缺少 `config_timezone`，預設補入 `Asia/Taipei` |
+| `upload/catalog/model/localisation/zone.php` | 台灣（`country_id = 206`）縣市下拉選單依地理北到南排序（他國維持原字母排序） |
+| `upload/admin/model/localisation/zone.php` | 後台台灣縣市下拉選單同步依地理北到南排序 |
 
 ---
 
