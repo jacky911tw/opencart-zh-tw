@@ -98,7 +98,7 @@ foreach ($settingsRows as $r) {
 $currAutoInc = (int)$db->query("SELECT AUTO_INCREMENT FROM information_schema.TABLES WHERE TABLE_SCHEMA = '" . $db->escape($dbName) . "' AND TABLE_NAME = '" . $db->escape($prefix . 'currency') . "'")->row['AUTO_INCREMENT'];
 $geoAutoInc  = (int)$db->query("SELECT AUTO_INCREMENT FROM information_schema.TABLES WHERE TABLE_SCHEMA = '" . $db->escape($dbName) . "' AND TABLE_NAME = '" . $db->escape($prefix . 'geo_zone') . "'")->row['AUTO_INCREMENT'];
 
-failIf(($country['name'] ?? '') !== '臺灣', 'Country 206 name should be 臺灣');
+failIf(($country['name'] ?? '') !== '台灣', 'Country 206 name should be 台灣');
 failIf(($language['code'] ?? '') !== 'zh-TW', 'Language 1 code should be zh-TW');
 failIf(($language['image'] ?? '') !== 'zh-TW.png', 'Language 1 image should be zh-TW.png');
 failIf(count($currency) !== 1 || ($currency[0]['code'] ?? '') !== 'TWD', 'Currency should contain only TWD');
@@ -121,10 +121,10 @@ $twOrder = "'KL','TP','NTP','TY','HC','HCC','MLC','TC','JHC','NTC','ULC','JY','J
 $sortedZones = $db->query("SELECT name FROM `{$prefix}zone` WHERE country_id = 206 AND status = 1 ORDER BY FIELD(code, {$twOrder}) = 0, FIELD(code, {$twOrder}), zone_id")->rows;
 $sortedNames = array_column($sortedZones, 'name');
 $expectedNames = [
-    '基隆市', '臺北市', '新北市', '桃園市', '新竹市', '新竹縣',
-    '苗栗縣', '臺中市', '彰化縣', '南投縣', '雲林縣',
-    '嘉義市', '嘉義縣', '臺南市', '高雄市', '屏東縣',
-    '宜蘭縣', '花蓮縣', '臺東縣',
+    '基隆市', '台北市', '新北市', '桃園市', '新竹市', '新竹縣',
+    '苗栗縣', '台中市', '彰化縣', '南投縣', '雲林縣',
+    '嘉義市', '嘉義縣', '台南市', '高雄市', '屏東縣',
+    '宜蘭縣', '花蓮縣', '台東縣',
     '澎湖縣', '金門縣', '連江縣',
 ];
 failIf($sortedNames !== $expectedNames, 'Taiwan zone geographic sort order mismatch: ' . implode(', ', $sortedNames));

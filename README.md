@@ -1,6 +1,6 @@
-# OpenCart 臺灣正體中文版（opencart-zh-tw）
+# OpenCart 台灣正體中文版（opencart-zh-tw）
 
-本專案為 [OpenCart 官方儲存庫](https://github.com/opencart/opencart) 正式發行版的**純粹臺灣正體中文（`zh-TW`）在地化維護版本**，專注於提供乾淨、低侵入、易於跟進官方升級的臺灣在地化開箱即用套件。
+本專案為 [OpenCart 官方儲存庫](https://github.com/opencart/opencart) 正式發行版的**純粹台灣正體中文（`zh-TW`）在地化維護版本**，專注於提供乾淨、低侵入、易於跟進官方升級的台灣在地化開箱即用套件。
 
 - **目前對應官方版本**：OpenCart `3.0.5.1`（`3.0.x.x` 長期穩定維護線）
 - **支援 PHP 版本**：PHP `8.1` ～ `8.5`（與官方 `3.0.5.1` 一致）
@@ -13,23 +13,23 @@
 每次發版均由 GitHub Actions 自動建置並提供兩種套件：
 
 1. **完整安裝包**（`opencart-<版本>-zh-tw.<修訂>.zip`）
-   - 適合**全新安裝**或**舊版升級**，已內含 Composer `vendor/` 相依套件、臺灣正體中文前後台與安裝精靈，以及臺灣在地化初始資料。
+   - 適合**全新安裝**或**舊版升級**，已內含 Composer `vendor/` 相依套件、台灣正體中文前後台與安裝精靈，以及台灣在地化初始資料。
 2. **純繁中語系外掛包**（`opencart-<版本>-zh-tw.<修訂>.ocmod.zip`）
    - 適合**已經安裝官方英文版 OpenCart 3.0.5.x** 的商店，可直接透過後台「擴充模組安裝」上傳啟用。
 
 ---
 
-## 臺灣在地化內容
+## 台灣在地化內容
 
 - **完整正體中文語系（`zh-TW`）**：涵蓋前台（`catalog`）、後台（`admin`）、安裝與升級精靈（`install`），並通過自動化腳本比對官方 `en-gb`（0 缺漏 key、0 廢棄 key、0 PHP 8 `sprintf` 佔位符錯誤、0 UTF-8 BOM）。
 - **前端套件中文化**：預設啟用 Summernote 編輯器（`zh-TW`）與 Datepicker 日曆（`zh-tw`）繁體中文語系。
-- **獨立臺灣預設資料（全新安裝時自動套用）**：
-  - 預設語系：`zh-TW`（臺灣正體中文）
+- **獨立台灣預設資料（全新安裝時自動套用）**：
+  - 預設語系：`zh-TW`（台灣正體中文）
   - 預設幣別：`TWD`（新台幣，小數位數 `0`）
   - 預設時區：`Asia/Taipei`
-  - 臺灣地址格式與 **現行 22 縣市**（含六都與離島）
-  - 預設區域群組（Geo Zones）：臺灣本島、臺灣離島（澎湖／金門／連江）、臺灣地區
-  - 預設稅率：臺灣營業稅（5%）
+  - 台灣地址格式與 **現行 22 縣市**（含六都與離島）
+  - 預設區域群組（Geo Zones）：台灣本島、台灣離島（澎湖／金門／連江）、台灣地區
+  - 預設稅率：台灣營業稅（5%）
   - 系統狀態（訂單狀態、庫存狀態、退換貨原因／動作／狀態）、版面名稱、長度／重量單位、商店資訊頁與範例選項中文化
 
 ---
@@ -41,10 +41,10 @@
 ### 新增檔案
 | 路徑 | 用途 |
 | :--- | :--- |
-| `upload/admin/language/zh-TW/` | 後台臺灣正體中文語系檔與國旗圖 |
-| `upload/catalog/language/zh-TW/` | 前台臺灣正體中文語系檔與國旗圖 |
-| `upload/install/language/zh-TW/` | 安裝與升級精靈臺灣正體中文語系檔與國旗圖 |
-| `upload/install/opencart_zh_tw.sql` | 獨立臺灣在地化初始 SQL（僅全新安裝時自動執行） |
+| `upload/admin/language/zh-TW/` | 後台台灣正體中文語系檔與國旗圖 |
+| `upload/catalog/language/zh-TW/` | 前台台灣正體中文語系檔與國旗圖 |
+| `upload/install/language/zh-TW/` | 安裝與升級精靈台灣正體中文語系檔與國旗圖 |
+| `upload/install/opencart_zh_tw.sql` | 獨立台灣在地化初始 SQL（僅全新安裝時自動執行） |
 | `scripts/check-lang.php` | 語系完整度、PHP 8 佔位符、語法與 BOM 檢查工具 |
 | `scripts/verify-install.php` | MySQL 8.0 安裝 SQL 驗證腳本 |
 | `.github/workflows/zh-tw-ci.yml` | 語系檢查與安裝煙霧測試 CI |
@@ -58,8 +58,8 @@
 | `upload/install/controller/startup/language.php` | 正規化瀏覽器 `HTTP_ACCEPT_LANGUAGE`（去除 `;q=...` 權重並忽略大小寫），讓中文瀏覽器穩定進入繁中安裝畫面 |
 | `upload/system/config/install.php` | 將安裝精靈預設語系設為 `zh-TW` |
 | `upload/install/model/upgrade/1010.php` | 舊站升級時若原本缺少 `config_timezone`，預設補入 `Asia/Taipei` |
-| `upload/catalog/model/localisation/zone.php` | 臺灣（`country_id = 206`）縣市下拉選單依地理北到南排序（他國維持原字母排序） |
-| `upload/admin/model/localisation/zone.php` | 後台臺灣縣市下拉選單同步依地理北到南排序 |
+| `upload/catalog/model/localisation/zone.php` | 台灣（`country_id = 206`）縣市下拉選單依地理北到南排序（他國維持原字母排序） |
+| `upload/admin/model/localisation/zone.php` | 後台台灣縣市下拉選單同步依地理北到南排序 |
 
 ---
 

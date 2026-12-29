@@ -65,7 +65,7 @@ jobs:
           cat > stage-ocmod/install.xml <<EOF
           <?xml version="1.0" encoding="utf-8"?>
           <modification>
-            <name>OpenCart 臺灣正體中文語系包 (zh-TW)</name>
+            <name>OpenCart 台灣正體中文語系包 (zh-TW)</name>
             <code>opencart_zh_tw_language_pack</code>
             <version>${VERSION}</version>
             <author>opencart-zh-tw</author>
@@ -89,7 +89,7 @@ jobs:
         if: steps.meta.outputs.is_tag == 'true'
         uses: softprops/action-gh-release@v3
         with:
-          name: OpenCart ${{ steps.meta.outputs.version }} (臺灣正體中文版)
+          name: OpenCart ${{ steps.meta.outputs.version }} (台灣正體中文版)
           generate_release_notes: true
           files: |
             dist/opencart-${{ steps.meta.outputs.version }}.zip
