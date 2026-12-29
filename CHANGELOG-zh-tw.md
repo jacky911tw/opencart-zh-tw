@@ -2,6 +2,13 @@
 
 本檔案記錄 `opencart-zh-tw` 台灣正體中文版的變更內容；底層 OpenCart 核心更新請參考官方 [CHANGELOG.md](CHANGELOG.md)。
 
+## [Unreleased]
+
+### Changed
+- 前後台 9 支地址與運費估算表單模板改為台灣填寫順序（**國家 → 郵遞區號 → 縣市/地區 → 鄉鎮市區 → 地址 → 地址(補充)**，均標記 `{# [zh-tw] #}`）：
+  - 前台：`account/address_form.twig`、`checkout/{payment_address,shipping_address,register,guest,guest_shipping}.twig`、`extension/total/shipping.twig`
+  - 後台：`customer/customer_form.twig`（既有地址與動態新增地址）、`sale/order_form.twig`（帳單與配送地址）
+
 ## [3.0.5.1-zh-tw.2] - 2026-12-30
 
 ### Added

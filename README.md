@@ -27,7 +27,7 @@
   - 預設語系：`zh-TW`（台灣正體中文）
   - 預設幣別：`TWD`（新台幣，小數位數 `0`）
   - 預設時區：`Asia/Taipei`
-  - 台灣地址格式與 **現行 22 縣市**（含六都與離島）
+  - 台灣地址格式、**現行 22 縣市**（含六都與離島、下拉由北到南排序）與**前後台台灣地址表單順序**（國家 → 郵遞區號 → 縣市/地區 → 鄉鎮市區 → 地址 → 地址(補充)）
   - 預設區域群組（Geo Zones）：台灣本島、台灣離島（澎湖／金門／連江）、台灣地區
   - 預設稅率：台灣營業稅（5%）
   - 系統狀態（訂單狀態、庫存狀態、退換貨原因／動作／狀態）、版面名稱、長度／重量單位、商店資訊頁與範例選項中文化
@@ -50,7 +50,7 @@
 | `.github/workflows/zh-tw-ci.yml` | 語系檢查與安裝煙霧測試 CI |
 | `.github/workflows/zh-tw-release.yml` | 推送 Tag 自動打包完整安裝包與 OCMOD 語系包 |
 
-### 修改官方檔案（僅 7 處，均標記 `// [zh-tw]`）
+### 修改官方檔案（7 支 PHP ＋ 9 支地址 Twig 模板，均標記 `// [zh-tw]` 或 `{# [zh-tw] #}`）
 | 檔案 | 修改說明 |
 | :--- | :--- |
 | `upload/install/model/install/install.php` | 全新安裝執行完官方 `opencart.sql` 後，自動接續執行 `opencart_zh_tw.sql`（支援自訂表前綴） |
@@ -60,6 +60,8 @@
 | `upload/install/model/upgrade/1010.php` | 舊站升級時若原本缺少 `config_timezone`，預設補入 `Asia/Taipei` |
 | `upload/catalog/model/localisation/zone.php` | 台灣（`country_id = 206`）縣市下拉選單依地理北到南排序（他國維持原字母排序） |
 | `upload/admin/model/localisation/zone.php` | 後台台灣縣市下拉選單同步依地理北到南排序 |
+| `upload/catalog/view/theme/default/template/{account/address_form,checkout/payment_address,checkout/shipping_address,checkout/register,checkout/guest,checkout/guest_shipping,extension/total/shipping}.twig` | 前台地址與運費估算表單改為台灣填寫順序（國家 → 郵遞區號 → 縣市/地區 → 鄉鎮市區 → 地址 → 地址(補充)）；完整安裝包生效，純語系包不覆蓋模板 |
+| `upload/admin/view/template/{customer/customer_form,sale/order_form}.twig` | 後台會員管理（含動態新增地址）與訂單管理（帳單／配送地址）表單同步改為台灣填寫順序 |
 
 ---
 
