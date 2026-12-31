@@ -22,7 +22,7 @@
 ## 台灣在地化內容
 
 - **完整正體中文語系（`zh-TW`）**：涵蓋前台（`catalog`）、後台（`admin`）、安裝與升級精靈（`install`），並通過自動化腳本比對官方 `en-gb`（0 缺漏 key、0 廢棄 key、0 PHP 8 `sprintf` 佔位符錯誤、0 UTF-8 BOM）。
-- **前端套件中文化**：預設啟用 Summernote 編輯器（`zh-TW`）與 Datepicker 日曆（`zh-tw`）繁體中文語系。
+- **前端套件中文化**：預設啟用 Summernote 編輯器（`zh-TW`，並內建思源黑體／微軟正黑體／新細明體／標楷體／蘋方-繁中文字體選項）與 Datepicker 日曆（`zh-tw`）繁體中文語系。
 - **獨立台灣預設資料（全新安裝時自動套用）**：
   - 預設語系：`zh-TW`（台灣正體中文）
   - 預設幣別：`TWD`（新台幣，小數位數 `0`）
@@ -50,7 +50,7 @@
 | `.github/workflows/zh-tw-ci.yml` | 語系檢查與安裝煙霧測試 CI |
 | `.github/workflows/zh-tw-release.yml` | 推送 Tag 自動打包完整安裝包與 OCMOD 語系包 |
 
-### 修改官方檔案（7 支 PHP ＋ 9 支地址 Twig 模板，均標記 `// [zh-tw]` 或 `{# [zh-tw] #}`）
+### 修改官方檔案（7 支 PHP ＋ 9 支地址 Twig 模板 ＋ 1 支 JS，均標記 `// [zh-tw]` 或 `{# [zh-tw] #}`）
 | 檔案 | 修改說明 |
 | :--- | :--- |
 | `upload/install/model/install/install.php` | 全新安裝執行完官方 `opencart.sql` 後，自動接續執行 `opencart_zh_tw.sql`（支援自訂表前綴） |
@@ -62,6 +62,7 @@
 | `upload/admin/model/localisation/zone.php` | 後台台灣縣市下拉選單同步依地理北到南排序 |
 | `upload/catalog/view/theme/default/template/{account/address_form,checkout/payment_address,checkout/shipping_address,checkout/register,checkout/guest,checkout/guest_shipping,extension/total/shipping}.twig` | 前台地址與運費估算表單改為台灣填寫順序（國家 → 郵遞區號 → 縣市/地區 → 鄉鎮市區 → 地址 → 地址(補充)）；完整安裝包生效，純語系包不覆蓋模板 |
 | `upload/admin/view/template/{customer/customer_form,sale/order_form}.twig` | 後台會員管理（含動態新增地址）與訂單管理（帳單／配送地址）表單同步改為台灣填寫順序 |
+| `upload/admin/view/javascript/summernote/opencart.js` | 後台 Summernote HTML 編輯器加入台灣常用中文字體選項（保留標準 CSS 字體名並於選單顯示中文別名） |
 
 ---
 

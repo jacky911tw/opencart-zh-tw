@@ -2,6 +2,14 @@
 
 本檔案記錄 `opencart-zh-tw` 台灣正體中文版的變更內容；底層 OpenCart 核心更新請參考官方 [CHANGELOG.md](CHANGELOG.md)。
 
+## [3.0.5.1-zh-tw.3] - 2027-01-01
+
+### Added
+- 後台 Summernote HTML 編輯器（`upload/admin/view/javascript/summernote/opencart.js`，標記 `// [zh-tw]`）新增台灣常用中文字體（`Noto Sans TC`、`微軟正黑體`、`新細明體`、`標楷體`、`PingFang TC`）與 `fontNamesIgnoreCheck` 防跨平台隱藏，並於字體下拉選單顯示中文別名（`思源黑體 (Noto Sans TC)`、`蘋方-繁 (PingFang TC)`）。
+
+### Fixed
+- 修正後台支付模組「銀行匯款或轉帳（`bank_transfer.php`）」與「貨到付款（`cod.php`）」之訂單金額提示文字（`help_total`），由「必須大於」改為更精準對應程式邏輯（`>=`）的「結帳時訂單金額必須大於等於此金額才可使用本付款方式。」。
+
 ## [3.0.5.1-zh-tw.2] - 2026-12-30
 
 ### Added
