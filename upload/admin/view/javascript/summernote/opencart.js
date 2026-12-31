@@ -18,6 +18,9 @@ $(document).ready(function() {
 				lineNumbers: true,
 				theme: 'monokai'
 			},
+			// [zh-tw] 加入台灣常用中文字體（保留 CSS 實際字體名稱以相容 Google Fonts 與跨平台瀏覽器）
+			fontNames: ['Noto Sans TC', '微軟正黑體', '新細明體', '標楷體', 'PingFang TC', 'Arial', 'Arial Black', 'Comic Sans MS', 'Courier New', 'Helvetica Neue', 'Helvetica', 'Impact', 'Tahoma', 'Times New Roman', 'Verdana'],
+			fontNamesIgnoreCheck: ['Noto Sans TC', '微軟正黑體', '新細明體', '標楷體', 'PingFang TC'],
 			fontSizes: ['8', '9', '10', '11', '12', '13', '14', '16', '18', '20', '24', '30', '36', '48' , '64'],
 			toolbar: [
 				['style', ['style']],
@@ -84,7 +87,20 @@ $(document).ready(function() {
 
 					return button.render();
 				}
-  			}
+  			},
+			// [zh-tw] 選單顯示中文別名，點選後仍套用標準 CSS font-family 名稱
+			callbacks: {
+				onInit: function() {
+					var fontLabels = {
+						'Noto Sans TC': '思源黑體 (Noto Sans TC)',
+						'PingFang TC': '蘋方-繁 (PingFang TC)'
+					};
+					var $menu = $(element).next('.note-editor').find('.dropdown-fontname');
+					$.each(fontLabels, function(val, label) {
+						$menu.find('a[data-value="' + val + '"] > span').text(label);
+					});
+				}
+			}
 		});
 	});
 

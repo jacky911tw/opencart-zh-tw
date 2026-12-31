@@ -16,7 +16,7 @@ $_['entry_status']       = '狀態';
 $_['entry_sort_order']   = '排序';
 
 // Help
-$_['help_total']		 = '當結帳時訂單金額必須大於此數字才可使用本付款方式。';
+$_['help_total']		 = '結帳時訂單金額必須大於等於此金額才可使用本付款方式。';
 
 // Error
 $_['error_permission']   = '警告: 您沒有權限修改銀行匯款或轉帳模組！';
